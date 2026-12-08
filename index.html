@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Screener Halal">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 2.5 34 8v11.2c0 9-6 15.6-14 18.3C12 34.8 6 28.2 6 19.2V8z' fill='%230f8a5f'/%3E%3Cpath d='M22.6 11.2A8.6 8.6 0 1 0 22.6 27.8A10 10 0 0 1 22.6 11.2z' fill='%23fff'/%3E%3Cpolygon points='25.2,15.6 25.9,17.6 28,17.6 26.3,18.9 26.9,20.9 25.2,19.7 23.5,20.9 24.1,18.9 22.4,17.6 24.5,17.6' fill='%23f5d36b'/%3E%3C/svg%3E">
 <title>Screener Halal</title>
+<script>try{const t=JSON.parse(localStorage.getItem("sh2_theme"));if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
@@ -19,12 +20,31 @@
   --f:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0d1421; --bg2:#121a2a; --line:#222b3c; --fg:#f0f3f8; --muted:#8a94a8; --hover:#172033;
   --accent:#2fd197; --accent-bg:#123528;
   --ok:#3edb9f; --ok-bg:#103326; --grey:#f0c25a; --grey-bg:#3a2e10; --bad:#ff6b73; --bad-bg:#3d1519;
   color-scheme:dark;
 }}
+:root[data-theme="dark"]{
+  --bg:#0d1421; --bg2:#121a2a; --line:#222b3c; --fg:#f0f3f8; --muted:#8a94a8; --hover:#172033;
+  --accent:#2fd197; --accent-bg:#123528;
+  --ok:#3edb9f; --ok-bg:#103326; --grey:#f0c25a; --grey-bg:#3a2e10; --bad:#ff6b73; --bad-bg:#3d1519;
+  color-scheme:dark;
+}
+.themebtn{margin-left:auto;border:1px solid var(--line);background:var(--bg2);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:16px;display:grid;place-items:center;flex:none;padding:0}
+.themebtn:hover{border-color:var(--accent)}
+/* Fear & Greed (CMC) */
+.fng{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px 14px 8px 10px;background:var(--bg2)}
+.fng svg{width:92px;height:52px;flex:none}
+.fng .fv{display:flex;flex-direction:column;line-height:1.15}
+.fng .fv small{font-size:11px;color:var(--muted);font-weight:600}
+.fng .fv b{font-size:22px;font-weight:700}
+.fng .fv span{font-size:12.5px;font-weight:700}
+.fng .fh{font-size:11.5px;color:var(--muted);display:grid;grid-template-columns:auto auto;gap:1px 8px;border-left:1px solid var(--line);padding-left:12px}
+.fng .fh b{color:var(--fg);font-weight:600;text-align:right}
+.fng .fh span{white-space:nowrap}
+.intro .right{display:flex;align-items:center;gap:14px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.4 var(--f)}
@@ -96,7 +116,7 @@ td.rank{width:40px;color:var(--muted);text-align:left}
 .wh{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
 .wh.in{background:var(--up);color:#fff} .wh.out{background:var(--down);color:#fff}
 .wh.act{background:var(--bg2);color:var(--fg)} .wh.calm{color:var(--muted);font-weight:500}
-.whm{display:none}
+.nt .whm{display:none}
 .short{display:none}
 .rsel{padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);font-weight:600;font-size:13px}
 .mrate{display:flex;gap:18px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);align-items:center}
@@ -131,8 +151,26 @@ footer a{color:var(--accent)}
 
 @media (max-width:700px){
   header .wrap{height:auto;flex-wrap:wrap;gap:4px;padding-block:10px 6px}
-  nav.tabs{width:100%}
-  nav.tabs button{padding:7px 10px}
+  /* Potret di phone: kunci skrol kiri-kanan, semua muat dalam lebar skrin */
+  html,body{overflow-x:hidden;max-width:100%}
+  body{touch-action:pan-y pinch-zoom}
+  nav.tabs{width:100%;order:3;overflow:hidden}
+  nav.tabs button{flex:1;padding:7px 2px}
+  nav.tabs .tl,nav.tabs .n{display:none}
+  .themebtn{width:34px;height:34px}
+  .tablebox{overflow-x:hidden}
+  td.c-n .name{max-width:calc(100vw - 250px);overflow:hidden}
+  td.c-n .nt{min-width:0;overflow:hidden}
+  td.c-n .name b{max-width:100%}
+  .intro{flex-wrap:wrap}
+  .intro .right{width:100%;gap:10px}
+  .fng{flex:1;min-width:0;padding:6px 10px 6px 6px;gap:8px}
+  .fng svg{width:62px;height:36px}
+  .fng .fv b{font-size:18px}
+  .fng .fh{font-size:11px;padding-left:7px;gap:1px 5px;margin-left:auto}
+  .fng .full{display:none} .fng .short{display:inline}
+  .fng .fv small{white-space:nowrap}
+  .fng .fv span{white-space:nowrap}
   .search{width:100%;order:10}
   .toolbar .sp{display:none}
   .chip{font-size:12.5px}
@@ -150,7 +188,7 @@ footer a{color:var(--accent)}
   .seg{width:100%} .seg .chip{flex:1;justify-content:center;padding:6px 4px}
   .rsel{flex:1}
   .c-wh{display:none}
-  .whm{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:700;padding:0 4px;border-radius:4px}
+  .nt .whm{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:700;padding:0 4px;border-radius:4px}
   th,td{padding:12px 4px}
   td.star{padding-left:10px;width:20px}
   .name{min-width:0;gap:8px}
@@ -188,17 +226,21 @@ footer a{color:var(--accent)}
   <nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-t="crypto">Kripto<span class="n" id="n-crypto"></span></button>
     <button role="tab" data-t="my">Bursa<span class="n" id="n-my"></span></button>
-    <button role="tab" data-t="us">Saham US<span class="n" id="n-us"></span></button>
-    <button role="tab" data-t="hk">Saham HK<span class="n" id="n-hk"></span></button>
+    <button role="tab" data-t="us"><span class="tl">Saham </span>US<span class="n" id="n-us"></span></button>
+    <button role="tab" data-t="hk"><span class="tl">Saham </span>HK<span class="n" id="n-hk"></span></button>
     <button role="tab" data-t="etf">ETF<span class="n" id="n-etf"></span></button>
     <button role="tab" data-t="watch">★<span class="n" id="n-watch"></span></button>
   </nav>
+  <button class="themebtn" id="theme" type="button" aria-label="Tukar mod gelap / cerah" title="Mod gelap / cerah"></button>
 </div></header>
 
 <main class="wrap">
   <div class="intro">
     <div><h1 id="h1">Kripto</h1><p id="sub"></p></div>
-    <span class="upd"><span id="upd">Memuatkan…</span><button class="iconbtn" id="refresh" type="button" title="Muat semula" aria-label="Muat semula">↻</button></span>
+    <div class="right">
+      <div class="fng" id="fng" hidden></div>
+      <span class="upd"><span id="upd">Memuatkan…</span><button class="iconbtn" id="refresh" type="button" title="Muat semula" aria-label="Muat semula">↻</button></span>
+    </div>
   </div>
   <div class="toolbar">
     <div class="seg" role="group" aria-label="Status Syariah">
@@ -293,7 +335,12 @@ const cur = x => x.cy || x.m;
 function fmtPx(v, m){
   if(v==null||isNaN(v)) return "—";
   const c = CUR[m]||"";
-  const d = v>=1000?(NARROW.matches?0:2) : v>=1?2 : v>=0.01?4 : 8;
+  // Harga sangat kecil: tulis ringkas macam CMC, contoh 0.00000128 → 0.0₅128
+  if(v>0 && v<0.0001){
+    const z = Math.ceil(-Math.log10(v)) - 1, sig = Math.round(v * 10**(z+3)).toString().replace(/0+$/,"");
+    return c + "0.0" + String(z).split("").map(n=>"₀₁₂₃₄₅₆₇₈₉"[n]).join("") + sig;
+  }
+  const d = v>=1000?(NARROW.matches?0:2) : v>=1?2 : v>=0.01?4 : 6;
   return c + v.toLocaleString("en-US",{minimumFractionDigits:Math.min(d,2),maximumFractionDigits:d});
 }
 function fmtBig(v, m){
@@ -620,6 +667,7 @@ function render(){
   updStamp();
 }
 function updStamp(){
+  if(typeof renderFng==="function") renderFng();
   const t = S.tab==="watch"?null:S.tab;
   const el = document.getElementById("upd");
   el.classList.toggle("err", !!(t && S.err[t]));
@@ -689,10 +737,71 @@ function openChart(id){
   if(typeof TradingView==="undefined"){ box.innerHTML='<div class="nochart">Carta tidak dapat dimuat. Semak sambungan internet.</div>'; return; }
   box.innerHTML = '<div id="tvc" style="height:100%"></div>';
   new TradingView.widget({container_id:"tvc", autosize:true, symbol:sym, interval:"D", timezone:"Asia/Kuala_Lumpur",
-    theme: matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light", style:"1", locale:"en",
+    theme: isDark()?"dark":"light", style:"1", locale:"en",
     allow_symbol_change:true, withdateranges:true, studies:["MASimple@tv-basicstudies","RSI@tv-basicstudies"]});
 }
 function closeChart(){ document.getElementById("ov").hidden=true; document.getElementById("tvbox").innerHTML=""; document.body.style.overflow=""; }
+
+/* ===== Mod gelap / cerah ===== */
+const DARK_Q = matchMedia("(prefers-color-scheme: dark)");
+function isDark(){ const t=document.documentElement.dataset.theme; return t ? t==="dark" : DARK_Q.matches; }
+function paintTheme(){ const b=document.getElementById("theme"); b.textContent = isDark() ? "☀️" : "🌙";
+  document.querySelector('meta[name="theme-color"]').content = isDark() ? "#0d1421" : "#0f8a5f"; }
+document.getElementById("theme").addEventListener("click", () => {
+  const t = isDark() ? "light" : "dark"; document.documentElement.dataset.theme = t; store.set("sh2_theme", t); paintTheme(); renderFng();
+});
+DARK_Q.addEventListener("change", paintTheme);
+paintTheme();
+
+/* ===== Fear & Greed (CoinMarketCap) =====
+   CMC tidak benarkan website lain ambil data terus, jadi GitHub Action dalam repo ini
+   menyalin data CMC ke fng.json setiap 30 minit. Jika gagal, guna alternative.me sebagai sandaran. */
+const FNG_URL = "https://raw.githubusercontent.com/adelmustafa94/screenerhalal/main/fng.json";
+const FNG_COL = ["#ea3943","#ea8c00","#f3d42f","#93d900","#16c784"];
+S.fng = store.get("sh2_fng", null);
+function fngLabel(v){ return v<20?"Takut melampau" : v<40?"Takut" : v<60?"Neutral" : v<80?"Tamak" : "Tamak melampau"; }
+function fngColor(v){ return FNG_COL[Math.min(4, Math.floor(v/20))]; }
+function renderFng(){
+  const box = document.getElementById("fng");
+  const show = S.fng && (S.tab==="crypto" || S.tab==="watch");
+  box.hidden = !show; if(!show) return;
+  const f = S.fng, v = f.now, cx=46, cy=46, r=36;
+  const pt = a => [cx + r*Math.cos(Math.PI*(1-a/100)), cy - r*Math.sin(Math.PI*(1-a/100))];
+  const arcs = FNG_COL.map((c,i) => { const [x1,y1]=pt(i*20+1.5), [x2,y2]=pt(i*20+18.5);
+    return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round"/>`; }).join("");
+  const [px,py] = pt(v);
+  const hist = [["Semalam","1h",f.d1],["7 hari lepas","7h",f.d7],["30 hari lepas","30h",f.d30]].filter(h=>h[2]!=null)
+    .map(([l,s,x]) => `<span><span class="full">${l}</span><span class="short">${s} lepas</span></span><b style="color:${fngColor(x)}">${x}</b>`).join("");
+  box.innerHTML = `<svg viewBox="0 0 92 52" role="img" aria-label="Fear and Greed ${v}">${arcs}
+      <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5.5" fill="var(--bg)" stroke="var(--fg)" stroke-width="2.5"/></svg>
+    <div class="fv"><small>Fear &amp; Greed${f.src==="cmc"?" · CMC":""}</small><b>${v}</b><span style="color:${fngColor(v)}">${fngLabel(v)}</span></div>
+    ${hist ? `<div class="fh">${hist}</div>` : ""}`;
+  box.title = `Indeks Fear & Greed kripto (${f.src==="cmc"?"CoinMarketCap":"alternative.me"}), dikemas kini ${new Date(f.t).toLocaleString("ms-MY",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}`;
+}
+async function loadFng(){
+  const pick = (list, days) => { // nilai paling hampir dengan "days" hari sebelum yang terbaru
+    const target = list[list.length-1].ts - days*86400; let best=null;
+    list.forEach(p => { if(!best || Math.abs(p.ts-target) < Math.abs(best.ts-target)) best=p; });
+    return best && Math.abs(best.ts-target) < 2*86400 ? best.v : null;
+  };
+  const build = (list, src) => { list.sort((a,b)=>a.ts-b.ts); const last=list[list.length-1];
+    return {src, now:last.v, d1:pick(list,1), d7:pick(list,7), d30:pick(list,30), t:last.ts*1000}; };
+  try{
+    const j = await (await fetch(FNG_URL+"?t="+Math.floor(Date.now()/600000), {cache:"no-store"})).json();
+    const list = (j.data?.dataList||[]).map(p => ({v:+p.score, ts:+p.timestamp})).filter(p=>!isNaN(p.v));
+    if(!list.length) throw 0;
+    S.fng = build(list, "cmc");
+    if(Date.now() - S.fng.t > 2*86400e3) throw 0; // data CMC terlalu lama, guna sandaran
+  }catch(e){
+    try{
+      const j = await (await fetch("https://api.alternative.me/fng/?limit=31")).json();
+      const list = (j.data||[]).map(p => ({v:+p.value, ts:+p.timestamp}));
+      if(list.length) S.fng = build(list, "alt");
+    }catch(e2){}
+  }
+  if(S.fng) store.set("sh2_fng", S.fng);
+  renderFng();
+}
 
 /* ===== Peristiwa ===== */
 document.getElementById("tabs").addEventListener("click", e=>{
@@ -722,7 +831,8 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeChart(); });
 setInterval(()=>{ if(document.visibilityState==="visible" && S.tab!=="watch") load(S.tab,true); }, 180000);
 
 if(S.tab==="watch") S.st="all";
-counts(); render(); load(S.tab);
+counts(); render(); load(S.tab); loadFng();
+setInterval(()=>{ if(document.visibilityState==="visible") loadFng(); }, 30*60e3);
 MKTS.filter(t=>t!==S.tab).forEach((t,i)=>setTimeout(()=>load(t),800*(i+1)));
 </script>
 </body>
