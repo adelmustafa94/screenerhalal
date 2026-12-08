@@ -1,0 +1,44 @@
+# Salin indeks Fear & Greed CoinMarketCap ke fng.json setiap 30 minit.
+# CMC tidak benarkan website lain baca data ini terus dari browser, jadi screener membaca fng.json dari repo ini.
+name: Fear & Greed CMC
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/fng.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fng
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ambil data CMC (40 hari)
+        run: |
+          now=$(date +%s)
+          start=$((now - 40*86400))
+          curl -sf -A "Mozilla/5.0" \
+            "https://api.coinmarketcap.com/data-api/v3/fear-greed/chart?start=${start}&end=${now}" \
+            -o fng.new.json
+          # Simpan hanya jika data sah
+          jq -e '.data.dataList | length > 0' fng.new.json > /dev/null
+          jq -c '{data: {dataList: [.data.dataList[] | {score, name, timestamp}]}}' fng.new.json > fng.json
+          rm fng.new.json
+
+      - name: Simpan ke repo jika berubah
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fng.json
+          git diff --cached --quiet || git commit -m "Kemas kini Fear & Greed CMC"
+          git push
